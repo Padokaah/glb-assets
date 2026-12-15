@@ -33,6 +33,7 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -41,7 +42,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace, sans-serif;
       overflow: hidden;
       width: 100vw;
-      height: 100vh;
+      height: 100dvh;
       user-select: none;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
@@ -193,7 +194,7 @@
       border-color: var(--border-strong);
     }
 
-    /* Cartões laterais */
+    /* Cartões laterais (Desktop / Tablet) */
     .hud-cards-layer {
       position: fixed;
       inset: 0;
@@ -251,21 +252,46 @@
     .card-projetos { top: 53%; left: 16%; }
     .card-contato  { top: 61%; right: 20%; }
 
-    @media (max-width: 1100px) {
-      .card-sobre, .card-projetos { left: 2rem; width: 185px; }
-      .card-processo, .card-contato { right: 2rem; width: 185px; }
+    /* Barra de navegação mobile */
+    .mobile-nav {
+      display: none;
+      pointer-events: auto;
+      width: 100%;
+      gap: 0.4rem;
+      justify-content: center;
+      flex-wrap: nowrap;
     }
 
-    @media (max-width: 760px) {
-      .hud-cards-layer { display: none; }
-      .hero-header { grid-template-columns: 1fr; text-align: center; }
-      .pill-badge, .header-right { justify-self: center; }
+    .mobile-nav-btn {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.58rem 0.45rem;
+      border-radius: 10px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .mobile-nav-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .hero-footer {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      gap: 0.65rem;
     }
 
     .scroll-pill {
@@ -280,6 +306,63 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    @media (max-width: 1100px) {
+      .card-sobre, .card-projetos { left: 2rem; width: 185px; }
+      .card-processo, .card-contato { right: 2rem; width: 185px; }
+    }
+
+    @media (max-width: 760px) {
+      .hero-ui {
+        padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      .hud-cards-layer {
+        display: none;
+      }
+
+      .hero-header {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+        text-align: center;
+      }
+
+      .pill-badge {
+        justify-self: center;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.58rem;
+      }
+
+      .brand-center h1 {
+        font-size: 1.35rem;
+      }
+
+      .brand-center span {
+        font-size: 0.58rem;
+        letter-spacing: 0.12em;
+      }
+
+      .header-right {
+        justify-self: center;
+        gap: 0.4rem;
+      }
+
+      .btn-hud {
+        padding: 0.42rem 0.7rem;
+        font-size: 0.6rem;
+      }
+
+      .mobile-nav {
+        display: flex;
+      }
+
+      .scroll-pill {
+        font-size: 0.55rem;
+        padding: 0.38rem 0.75rem;
+        letter-spacing: 0.08em;
+      }
     }
 
     /* Gaveta / Modal de Conteúdo das Seções */
@@ -287,7 +370,7 @@
       position: fixed;
       inset: 0;
       z-index: 6;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.28);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -328,6 +411,24 @@
       transform: translate(0, -50%) scale(1);
     }
 
+    @media (max-width: 760px) {
+      .section-drawer {
+        top: auto;
+        right: 0.75rem;
+        left: 0.75rem;
+        bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+        width: auto;
+        max-height: 62dvh;
+        border-radius: 16px;
+        padding: 1.25rem;
+        transform: translateY(24px);
+      }
+
+      .section-drawer.open {
+        transform: translateY(0);
+      }
+    }
+
     .drawer-header {
       display: flex;
       justify-content: space-between;
@@ -359,10 +460,10 @@
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text-main);
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 1.1rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -406,7 +507,7 @@
       align-items: center;
       justify-content: center;
       margin-top: 0.35rem;
-      padding: 0.65rem 1rem;
+      padding: 0.7rem 1rem;
       border-radius: 8px;
       background: var(--text-main);
       color: var(--bg-page);
@@ -445,7 +546,7 @@
       background: var(--bg-page);
       color: var(--text-main);
       overflow-y: auto;
-      padding: 2.25rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
+      padding: 2rem clamp(1rem, 4vw, 3.5rem) 4rem;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -487,7 +588,7 @@
     }
 
     .mind-topbar h2 {
-      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-size: clamp(1.4rem, 3vw, 2.4rem);
       font-weight: 900;
       letter-spacing: -0.02em;
       text-transform: uppercase;
@@ -495,7 +596,7 @@
 
     .mind-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.35rem;
     }
 
@@ -515,7 +616,7 @@
     }
 
     .project-thumb {
-      height: 170px;
+      height: 160px;
       background: linear-gradient(135deg, rgba(255, 77, 45, 0.18), rgba(79, 140, 255, 0.18));
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -611,7 +712,7 @@
 
       <div class="brand-center">
         <h1>EDUARDO PADOVANI</h1>
-        <span>DESIGNER GRÁFICO &amp; DIREÇÃO DE ARTE</span>
+        <span>DESIGNER GRÁFICO &amp; UX/UI DESIGNER</span>
       </div>
 
       <div class="header-right">
@@ -625,7 +726,13 @@
     </header>
 
     <footer class="hero-footer">
-      <div class="scroll-pill" id="zoom-indicator">ARRASTE PARA GIRAR &nbsp;&bull;&nbsp; DUPLO CLIQUE PARA REAGIR</div>
+      <nav class="mobile-nav" aria-label="Seções do portfólio">
+        <button class="mobile-nav-btn" type="button" data-view="sobre">Sobre</button>
+        <button class="mobile-nav-btn" type="button" data-view="processo">Processo</button>
+        <button class="mobile-nav-btn" type="button" data-view="projetos">Projetos</button>
+        <button class="mobile-nav-btn" type="button" data-view="contato">Contato</button>
+      </nav>
+      <div class="scroll-pill" id="zoom-indicator">ARRASTE PARA GIRAR &nbsp;&bull;&nbsp; TOQUE DUPLO PARA REAGIR</div>
     </footer>
   </div>
 
@@ -659,22 +766,22 @@
           <div class="project-thumb">01 // BRANDING &amp; EDITORIAL</div>
           <div class="project-content">
             <h3>Sistemas Editoriais &amp; Identidade</h3>
-            <p>Direção de arte, diagramação editorial, manuais visuais e peças gráficas de alto impacto.</p>
+            <p>Sistemas visuais, diagramação editorial, manuais de marca e peças gráficas de alto impacto.</p>
             <a class="project-link" href="https://behance.net/eduardopadovani" target="_blank" rel="noopener">Explorar Case →</a>
           </div>
         </article>
 
         <article class="project-card">
-          <div class="project-thumb">02 // WEB &amp; LANDING PAGES</div>
+          <div class="project-thumb">02 // UX/UI &amp; LANDING PAGES</div>
           <div class="project-content">
-            <h3>Landing Pages &amp; Experiências 3D</h3>
-            <p>Interfaces orientadas à conversão combinando tipografia forte, WordPress/Elementor e WebGL.</p>
+            <h3>Interfaces, UX/UI &amp; Experiências 3D</h3>
+            <p>Produtos digitais e landing pages orientadas à conversão combinando arquitetura de informação, Figma e WebGL.</p>
             <a class="project-link" href="https://epdesigner.com" target="_blank" rel="noopener">Ver Projeto →</a>
           </div>
         </article>
 
         <article class="project-card">
-          <div class="project-thumb">03 // IA &amp; DIREÇÃO CRIATIVA</div>
+          <div class="project-thumb">03 // IA &amp; FLUXOS CRIATIVOS</div>
           <div class="project-content">
             <h3>Fluxos Generativos &amp; Automação</h3>
             <p>Produção visual assistida por IA, prototipagem rápida e pipelines criativos sob medida.</p>
@@ -866,6 +973,7 @@
       const centerZ = (box.min.z + box.max.z) * 0.5;
       const isDesktop = window.innerWidth > 760;
       const frameOffsetX = isDesktop ? height * 0.22 : 0;
+      const mobileDistBoost = isDesktop ? 1.0 : 1.18;
 
       headAnchor.set(centerX, minY + height * 0.84, centerZ);
 
@@ -878,7 +986,7 @@
         overview: {
           id: 'overview',
           target: new THREE.Vector3(centerX, minY + height * 0.5, centerZ),
-          distance: height * 2.15,
+          distance: height * 2.15 * mobileDistBoost,
           heightOffset: minY + height * 0.55,
           orbitYaw: 0,
           modelYaw: 0,
@@ -887,7 +995,7 @@
         sobre: {
           id: 'sobre',
           target: new THREE.Vector3(centerX + frameOffsetX, minY + height * 0.80, centerZ),
-          distance: height * 0.82,
+          distance: height * 0.82 * mobileDistBoost,
           heightOffset: minY + height * 0.78,
           orbitYaw: -0.14,
           modelYaw: 0.08,
@@ -896,7 +1004,7 @@
         processo: {
           id: 'processo',
           target: new THREE.Vector3(centerX + frameOffsetX, minY + height * 0.58, centerZ),
-          distance: height * 0.92,
+          distance: height * 0.92 * mobileDistBoost,
           heightOffset: minY + height * 0.60,
           orbitYaw: 0.14,
           modelYaw: -0.08,
@@ -905,7 +1013,7 @@
         projetos: {
           id: 'projetos',
           target: new THREE.Vector3(centerX + frameOffsetX, minY + height * 0.48, centerZ),
-          distance: height * 1.25,
+          distance: height * 1.25 * mobileDistBoost,
           heightOffset: minY + height * 0.46,
           orbitYaw: -0.16,
           modelYaw: 0.10,
@@ -914,7 +1022,7 @@
         contato: {
           id: 'contato',
           target: new THREE.Vector3(centerX + frameOffsetX, minY + height * 0.65, centerZ),
-          distance: height * 0.98,
+          distance: height * 0.98 * mobileDistBoost,
           heightOffset: minY + height * 0.66,
           orbitYaw: 0,
           modelYaw: 0,
@@ -943,8 +1051,8 @@
         characterState.yawVelocity = 0;
       }
 
-      document.querySelectorAll('.hud-card').forEach((card) => {
-        card.classList.toggle('active', card.dataset.view === activeViewId);
+      document.querySelectorAll('.hud-card, .mobile-nav-btn').forEach((el) => {
+        el.classList.toggle('active', el.dataset.view === activeViewId);
       });
     }
 
@@ -953,11 +1061,11 @@
         kicker: '01 // TRAJETÓRIA & IDEIAS',
         title: 'Sobre Mim',
         html: `
-          <p>Designer Gráfico e Diretor de Arte focado em sistemas visuais de alto contraste, editorial, branding e experiências digitais interativas.</p>
-          <p>Combino rigor tipográfico e estrutura visual com automação e prototipagem rápida para tirar ideias do conceito à produção.</p>
+          <p>Designer Gráfico e UX/UI Designer focado em sistemas visuais de alto contraste, interfaces digitais, editorial e experiências interativas.</p>
+          <p>Combino rigor tipográfico, usabilidade e estrutura visual com automação e prototipagem rápida para tirar ideias do conceito à produção.</p>
           <div class="drawer-tags">
-            <span class="drawer-tag">Branding</span>
-            <span class="drawer-tag">Direção de Arte</span>
+            <span class="drawer-tag">UX/UI Design</span>
+            <span class="drawer-tag">Design Systems</span>
             <span class="drawer-tag">Design Editorial</span>
             <span class="drawer-tag">Web &amp; 3D</span>
           </div>
@@ -967,7 +1075,7 @@
         kicker: '02 // FLUXOS & FERRAMENTAS',
         title: 'Processo & IA',
         html: `
-          <p>Fluxo híbrido integrando design clássico com inteligência artificial generativa e código para acelerar exploração visual sem perder acabamento artesanal.</p>
+          <p>Fluxo híbrido integrando design clássico e UX/UI com inteligência artificial generativa e código para acelerar exploração visual sem perder acabamento artesanal.</p>
           <div class="drawer-tags">
             <span class="drawer-tag">Figma</span>
             <span class="drawer-tag">Adobe CC</span>
@@ -981,7 +1089,7 @@
         kicker: '04 // VAMOS CONVERSAR',
         title: 'Contato',
         html: `
-          <p>Aberto a projetos de identidade visual, direção de arte, landing pages e experiências web interativas.</p>
+          <p>Aberto a projetos de UX/UI design, identidade visual, landing pages e experiências web interativas.</p>
           <a class="drawer-cta" href="https://epdesigner.com" target="_blank" rel="noopener">Acessar epdesigner.com →</a>
         `
       }
@@ -1044,6 +1152,24 @@
 
     btnExitMind.addEventListener('click', exitMindProjects);
 
+    function handleSectionTrigger(viewKey) {
+      characterState.glanceYaw = 0;
+
+      if (viewKey === 'projetos') {
+        enterMindProjects();
+        return;
+      }
+
+      const isSameOpen = activeViewId === viewKey && sectionDrawer.classList.contains('open');
+      if (isSameOpen) {
+        closeSectionDrawer(true);
+      } else {
+        triggerCharacterBounce(1.0);
+        setCameraView(viewKey);
+        openSectionDrawer(viewKey);
+      }
+    }
+
     document.querySelectorAll('.hud-card').forEach((card) => {
       const glanceAngle = parseFloat(card.dataset.glance || '0');
 
@@ -1057,24 +1183,11 @@
         characterState.glanceYaw = 0;
       });
 
-      card.addEventListener('click', () => {
-        const viewKey = card.dataset.view;
-        characterState.glanceYaw = 0;
+      card.addEventListener('click', () => handleSectionTrigger(card.dataset.view));
+    });
 
-        if (viewKey === 'projetos') {
-          enterMindProjects();
-          return;
-        }
-
-        const isSameOpen = activeViewId === viewKey && sectionDrawer.classList.contains('open');
-        if (isSameOpen) {
-          closeSectionDrawer(true);
-        } else {
-          triggerCharacterBounce(1.0);
-          setCameraView(viewKey);
-          openSectionDrawer(viewKey);
-        }
-      });
+    document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => handleSectionTrigger(btn.dataset.view));
     });
 
     drawerClose.addEventListener('click', () => closeSectionDrawer(true));
@@ -1250,7 +1363,7 @@
       }
     });
 
-    // Clique e segurar para girar 360° + Duplo clique para reagir + Parallax suave + Scroll Zoom
+    // Clique/toque e segurar para girar 360° + Duplo clique/toque para reagir + Pinça Zoom + Parallax suave
     const pointer = {
       x: 0,
       y: 0,
@@ -1258,7 +1371,45 @@
       targetY: 0
     };
 
+    let isPinching = false;
+    let initialPinchDist = 0;
+    let initialPinchZoom = 0;
+
+    function getTouchDistance(t1, t2) {
+      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    }
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (mindTransitionMode !== 'idle') return;
+      if (e.touches.length === 2) {
+        isPinching = true;
+        characterState.isDragging = false;
+        initialPinchDist = getTouchDistance(e.touches[0], e.touches[1]);
+        initialPinchZoom = cameraState.targetDistance;
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (mindTransitionMode !== 'idle') return;
+      if (isPinching && e.touches.length === 2 && initialPinchDist > 0) {
+        const currentDist = getTouchDistance(e.touches[0], e.touches[1]);
+        const ratio = initialPinchDist / currentDist;
+        cameraState.targetDistance = THREE.MathUtils.clamp(
+          initialPinchZoom * ratio,
+          cameraState.minZoom,
+          cameraState.maxZoom
+        );
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) {
+        isPinching = false;
+      }
+    }, { passive: true });
+
     function handlePointerMove(clientX, clientY) {
+      if (isPinching) return;
       pointer.targetX = (clientX / window.innerWidth) * 2 - 1;
       pointer.targetY = -(clientY / window.innerHeight) * 2 + 1;
 
@@ -1281,7 +1432,7 @@
     }
 
     canvas.addEventListener('pointerdown', (e) => {
-      if (mindTransitionMode !== 'idle') return;
+      if (mindTransitionMode !== 'idle' || isPinching) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       characterState.isDragging = true;
       characterState.lastX = e.clientX;
@@ -1330,6 +1481,11 @@
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      if (currentModel) {
+        const box = new THREE.Box3().setFromObject(modelRoot);
+        recalibrateViewsFromModel(box);
+      }
     });
 
     const clock = new THREE.Clock();
@@ -1356,7 +1512,8 @@
       pointer.x = THREE.MathUtils.lerp(pointer.x, pointer.targetX, 0.08);
       pointer.y = THREE.MathUtils.lerp(pointer.y, pointer.targetY, 0.08);
 
-      const parallaxScale = mindTransitionMode === 'idle' ? 1 : 0;
+      const isMobile = window.innerWidth <= 760;
+      const parallaxScale = mindTransitionMode === 'idle' && !isMobile ? 1 : 0;
       const totalOrbitAngle = cameraState.currentOrbitYaw + pointer.x * 0.22 * parallaxScale;
       camera.position.x = cameraState.currentLookAt.x + Math.sin(totalOrbitAngle) * cameraState.currentDistance;
       camera.position.z = cameraState.currentLookAt.z + Math.cos(totalOrbitAngle) * cameraState.currentDistance;
@@ -1383,7 +1540,7 @@
 
       // Respiração sutil sem inclinar o corpo
       const idleBreathY = Math.sin(elapsed * 2.0) * 0.008;
-      const idleSwayY = Math.sin(elapsed * 1.1) * 0.015 * parallaxScale;
+      const idleSwayY = Math.sin(elapsed * 1.1) * 0.015 * (mindTransitionMode === 'idle' ? 1 : 0);
 
       let bounceOffsetY = 0;
       let squashScaleY = 1;
@@ -1420,7 +1577,9 @@
       const zoomPercent = Math.round(
         THREE.MathUtils.mapLinear(cameraState.currentDistance, cameraState.maxZoom, cameraState.minZoom, 75, 220)
       );
-      zoomIndicator.textContent = `ZOOM ${zoomPercent}% — ARRASTE PARA GIRAR • DUPLO CLIQUE PARA REAGIR`;
+      zoomIndicator.textContent = isMobile
+        ? `ZOOM ${zoomPercent}% — ARRASTE • PINÇA • TOQUE DUPLO`
+        : `ZOOM ${zoomPercent}% — ARRASTE PARA GIRAR • DUPLO CLIQUE PARA REAGIR`;
 
       renderer.render(scene, camera);
     }
