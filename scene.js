@@ -674,21 +674,6 @@ window.addEventListener(
   { passive: true }
 );
 
-const mindGridEl = document.querySelector('#mind-projects-grid');
-if (mindGridEl) {
-  mindGridEl.addEventListener(
-    'wheel',
-    (event) => {
-      if (mindTransitionMode !== 'inside') return;
-      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-        mindGridEl.scrollLeft += event.deltaY;
-        event.preventDefault();
-      }
-    },
-    { passive: false }
-  );
-}
-
 window.addEventListener(
   'wheel',
   (event) => {
