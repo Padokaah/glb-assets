@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>Eduardo Padovani — Portfólio 3D</title>
   <style>
     :root,
@@ -560,60 +561,6 @@
       padding-bottom: 2px;
     }
 
-    /* Overlay de upload / carregamento */
-    #drop-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(7, 8, 11, 0.78);
-      backdrop-filter: blur(8px);
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-
-    #drop-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .drop-card {
-      border: 1px dashed rgba(255, 255, 255, 0.3);
-      background: rgba(14, 16, 23, 0.92);
-      color: #f3f5f8;
-      padding: 2.5rem 3rem;
-      border-radius: 10px;
-      text-align: center;
-      max-width: 420px;
-    }
-
-    body.dragging #drop-overlay {
-      opacity: 1 !important;
-      visibility: visible !important;
-      pointer-events: auto;
-    }
-
-    .drop-card h2 {
-      font-size: 1.15rem;
-      font-weight: 500;
-      margin-bottom: 0.5rem;
-    }
-
-    .drop-card p {
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.65);
-      margin-bottom: 1.5rem;
-      line-height: 1.45;
-    }
-
-    .drop-card .btn-hud {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
     #file-input {
       display: none;
     }
@@ -738,14 +685,6 @@
     </div>
   </section>
 
-  <div id="drop-overlay">
-    <div class="drop-card">
-      <h2 id="drop-title">Carregando modelo 3D...</h2>
-      <p id="drop-desc">Buscando arquivo <strong>.glb</strong> automaticamente ou arraste um arquivo local para a tela.</p>
-      <button class="btn-hud" id="btn-select-initial" type="button">Selecionar arquivo .GLB</button>
-    </div>
-  </div>
-
   <input type="file" id="file-input" accept=".glb,.gltf" />
 
   <script type="module">
@@ -757,9 +696,6 @@
     const MODEL_BASE_YAW = -Math.PI / 2;
 
     const canvas = document.querySelector('#webgl-canvas');
-    const dropOverlay = document.querySelector('#drop-overlay');
-    const dropTitle = document.querySelector('#drop-title');
-    const dropDesc = document.querySelector('#drop-desc');
     const fileInput = document.querySelector('#file-input');
     const modelNameEl = document.querySelector('#model-name');
     const zoomIndicator = document.querySelector('#zoom-indicator');
@@ -1235,15 +1171,12 @@
       setCameraView('overview', true);
       triggerCharacterBounce(1.15);
       setBadgeLabel('PORTFÓLIO 2026');
-      dropOverlay.classList.add('hidden');
     }
 
     function loadGLBFromURL(url) {
       if (!url) return;
 
       setBadgeLabel('CARREGANDO 3D...');
-      dropTitle.textContent = 'Carregando modelo 3D...';
-      dropDesc.innerHTML = 'Buscando arquivo <strong>.glb</strong> do GitHub...';
 
       gltfLoader.load(
         url,
@@ -1254,16 +1187,11 @@
           if (xhr.total > 0) {
             const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
             setBadgeLabel(`CARREGANDO ${pct}%`);
-            dropDesc.innerHTML = `Baixando modelo 3D... <strong>${pct}%</strong>`;
           }
         },
         (err) => {
           console.error('Erro ao carregar GLB via URL:', err);
           setBadgeLabel('ERRO NO .GLB');
-          dropTitle.textContent = 'Não foi possível carregar o .glb';
-          dropDesc.innerHTML =
-            'Verifique se o link do GitHub está acessível ou arraste/selecione um arquivo <strong>.glb</strong> local.';
-          dropOverlay.classList.remove('hidden');
         }
       );
     }
@@ -1284,7 +1212,6 @@
           (err) => {
             console.error('Erro ao ler GLB:', err);
             setBadgeLabel('ERRO NO .GLB');
-            alert('Erro ao carregar o arquivo .glb. Verifique o console do navegador.');
           }
         );
       };
@@ -1297,7 +1224,6 @@
       reader.readAsArrayBuffer(file);
     }
 
-    document.querySelector('#btn-select-initial').addEventListener('click', () => fileInput.click());
     document.querySelector('#btn-upload-top').addEventListener('click', () => fileInput.click());
     btnReset.addEventListener('click', () => {
       if (mindTransitionMode === 'inside') {
@@ -1312,21 +1238,6 @@
         loadGLBFile(e.target.files[0]);
         e.target.value = '';
       }
-    });
-
-    window.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      document.body.classList.add('dragging');
-    });
-
-    window.addEventListener('dragleave', (e) => {
-      if (e.relatedTarget === null) document.body.classList.remove('dragging');
-    });
-
-    window.addEventListener('drop', (e) => {
-      e.preventDefault();
-      document.body.classList.remove('dragging');
-      if (e.dataTransfer.files.length > 0) loadGLBFile(e.dataTransfer.files[0]);
     });
 
     window.addEventListener('keydown', (e) => {
