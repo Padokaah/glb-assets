@@ -27,6 +27,15 @@ const mindFlash = document.querySelector('#mind-flash');
 const mindProjectsPage = document.querySelector('#mind-projects-page');
 const mindProjectsGrid = document.querySelector('#mind-projects-grid');
 const btnExitMind = document.querySelector('#btn-exit-mind');
+function onProjectCardClick(projectId) {
+  console.log('Projeto selecionado na mente:', projectId);
+  // Depois definimos o que cada um faz: 'mega-vino', 'aeon', 'sanffer', 'cards-of-paradise'
+}
+
+const mindSpace = createMindSpace({
+  container: mindProjectsPage,
+  onCardClick: onProjectCardClick
+});
 
 // Popula cabeçalho e grade de projetos a partir de config.js
 document.querySelector('#brand-title').textContent = PORTFOLIO_CONFIG.title;
