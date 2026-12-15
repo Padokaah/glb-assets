@@ -101,11 +101,7 @@ export function createMindSpace({ container, projects, onCardClick }) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   // Iluminação única e limpa, projetando sombra suave no chão
-  const hemiLight = new THREE.HemisphereLight(0xffffff, 0x1b202c, 1.35);
-  hemiLight.position.set(0, 10, 0);
-  scene.add(hemiLight);
-
-  const mainLight = new THREE.DirectionalLight(0xffffff, 1.55);
+  const mainLight = new THREE.DirectionalLight(0xffffff, 1.85);
   mainLight.position.set(2.5, 7.5, 5.5);
   if (!isMobile()) {
     mainLight.castShadow = true;
@@ -123,14 +119,13 @@ export function createMindSpace({ container, projects, onCardClick }) {
   // Chão receptor de sombra
   const floorY = -1.95;
   const floorGeo = new THREE.PlaneGeometry(42, 24);
-  const floorMat = new THREE.ShadowMaterial({ opacity: 0.34 });
+  const floorMat = new THREE.ShadowMaterial({ opacity: 0.36 });
   const floorMesh = new THREE.Mesh(floorGeo, floorMat);
   floorMesh.rotation.x = -Math.PI / 2;
   floorMesh.position.set(0, floorY, 0);
   floorMesh.receiveShadow = !isMobile();
   scene.add(floorMesh);
 
-  // Sombra suave no chão embaixo de cada card (funciona bem até quando o shadowMap é desligado no mobile)
   const shadowTexture = createShadowTexture();
 
   // Grupo dos cards flutuantes
@@ -162,19 +157,6 @@ export function createMindSpace({ container, projects, onCardClick }) {
       phase: index * 1.35
     };
 
-    // Ondas de suspensão discretas abaixo de cada card
-    for (let w = 0; w < 3; w++) {
-      const waveGeo = new THREE.PlaneGeometry(1.55 - w * 0.28, 0.032);
-      const waveMat = new THREE.MeshBasicMaterial({
-        color: item.accent,
-        transparent: true,
-        opacity: 0.36 - w * 0.08
-      });
-      const wave = new THREE.Mesh(waveGeo, waveMat);
-      wave.position.set(0, -1.25 - w * 0.22, 0);
-      mesh.add(wave);
-    }
-
     // Mancha de sombra suave no chão sob cada card
     const contactShadow = new THREE.Mesh(
       new THREE.PlaneGeometry(2.85, 1.15),
@@ -193,21 +175,6 @@ export function createMindSpace({ container, projects, onCardClick }) {
     cardsGroup.add(mesh);
     cardMeshes.push(mesh);
   });
-
-  // Anel sutil na base
-  const baseRing = new THREE.Mesh(
-    new THREE.RingGeometry(2.35, 2.44, 64),
-    new THREE.MeshBasicMaterial({
-      color: 0xff4d2d,
-      transparent: true,
-      opacity: 0.28,
-      side: THREE.DoubleSide,
-      depthWrite: false
-    })
-  );
-  baseRing.rotation.x = -Math.PI / 2;
-  baseRing.position.set(0, floorY + 0.015, 0.2);
-  scene.add(baseRing);
 
   let active = false;
   let rafId = null;
@@ -317,8 +284,6 @@ export function createMindSpace({ container, projects, onCardClick }) {
         shadow.material.opacity = THREE.MathUtils.clamp(0.55 - floatOffset * 0.85, 0.25, 0.65);
       }
     });
-
-    baseRing.rotation.z = t * 0.18;
 
     renderer.render(scene, camera);
   }
