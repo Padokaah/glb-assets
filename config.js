@@ -44,27 +44,42 @@ export const PORTFOLIO_CONFIG = {
     }
   },
 
-  projects: [
+  mindProjects: [
     {
-      kicker: '01 // BRANDING & EDITORIAL',
-      title: 'Sistemas Editoriais & Identidade',
-      description: 'Sistemas visuais, diagramação editorial, manuais de marca e peças gráficas de alto impacto.',
-      linkLabel: 'Explorar Case →',
-      url: 'https://behance.net/eduardopadovani'
+      id: 'mega-vino',
+      kicker: 'PERFORMANCE & CONTEÚDO VISUAL',
+      title: 'MEGA VINO',
+      subtitle: 'WINE STORE',
+      bg: '#130d0f',
+      accent: '#c8a97e',
+      text: '#f5efe6'
     },
     {
-      kicker: '02 // UX/UI & LANDING PAGES',
-      title: 'Interfaces, UX/UI & Experiências 3D',
-      description: 'Produtos digitais e landing pages orientadas à conversão combinando arquitetura de informação, Figma e WebGL.',
-      linkLabel: 'Ver Projeto →',
-      url: 'https://epdesigner.com'
+      id: 'aeon',
+      kicker: 'ESTRATÉGIA B2B & CONVERSÃO',
+      title: 'aeon',
+      subtitle: 'PRIVATE LABEL',
+      bg: '#1c1917',
+      accent: '#ff6a00',
+      text: '#ff6a00'
     },
     {
-      kicker: '03 // IA & FLUXOS CRIATIVOS',
-      title: 'Fluxos Generativos & Automação',
-      description: 'Produção visual assistida por IA, prototipagem rápida e pipelines criativos sob medida.',
-      linkLabel: 'Ver Detalhes →',
-      url: 'https://behance.net/eduardopadovani'
+      id: 'sanffer',
+      kicker: 'SOCIAL MEDIA & META ADS',
+      title: 'SANFFER',
+      subtitle: 'MODA & POSICIONAMENTO',
+      bg: '#f4efe8',
+      accent: '#e11d2e',
+      text: '#141414'
+    },
+    {
+      id: 'cards-of-paradise',
+      kicker: 'SOCIAL MEDIA & PERFORMANCE',
+      title: 'CARDS OF PARADISE',
+      subtitle: 'MULTIVERSO DOS TCGS',
+      bg: '#1c1836',
+      accent: '#9d7bff',
+      text: '#f3f0ff'
     }
   ]
 };

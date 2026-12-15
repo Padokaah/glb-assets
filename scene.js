@@ -1,8 +1,8 @@
-import { createMindSpace } from './mindScene.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { PORTFOLIO_CONFIG } from './config.js';
+import { createMindSpace } from './mindScene.js';
 
 const isMobileViewport = () => window.innerWidth <= 760;
 
@@ -25,38 +25,22 @@ const drawerClose = document.querySelector('#drawer-close');
 
 const mindFlash = document.querySelector('#mind-flash');
 const mindProjectsPage = document.querySelector('#mind-projects-page');
-const mindProjectsGrid = document.querySelector('#mind-projects-grid');
 const btnExitMind = document.querySelector('#btn-exit-mind');
+
+// Popula cabeçalho a partir de config.js
+document.querySelector('#brand-title').textContent = PORTFOLIO_CONFIG.title;
+document.querySelector('#brand-subtitle').textContent = PORTFOLIO_CONFIG.subtitle;
+
+// Ação central dos 4 cards da cena mental (pronta para evoluir depois)
 function onProjectCardClick(projectId) {
-  console.log('Projeto selecionado na mente:', projectId);
-  // Depois definimos o que cada um faz: 'mega-vino', 'aeon', 'sanffer', 'cards-of-paradise'
+  console.log('Card clicado na mente:', projectId);
 }
 
 const mindSpace = createMindSpace({
   container: mindProjectsPage,
+  projects: PORTFOLIO_CONFIG.mindProjects,
   onCardClick: onProjectCardClick
 });
-
-// Popula cabeçalho e grade de projetos a partir de config.js
-document.querySelector('#brand-title').textContent = PORTFOLIO_CONFIG.title;
-document.querySelector('#brand-subtitle').textContent = PORTFOLIO_CONFIG.subtitle;
-
-if (mindProjectsGrid && PORTFOLIO_CONFIG.projects) {
-  mindProjectsGrid.innerHTML = PORTFOLIO_CONFIG.projects
-    .map(
-      (proj) => `
-      <article class="project-card">
-        <div class="project-thumb">${proj.kicker}</div>
-        <div class="project-content">
-          <h3>${proj.title}</h3>
-          <p>${proj.description}</p>
-          <a class="project-link" href="${proj.url}" target="_blank" rel="noopener">${proj.linkLabel}</a>
-        </div>
-      </article>
-    `
-    )
-    .join('');
-}
 
 let mindTransitionMode = 'idle'; // 'idle' | 'entering' | 'inside' | 'exiting'
 const headAnchor = new THREE.Vector3(0, 2.2, 0);
@@ -339,6 +323,7 @@ function enterMindProjects() {
 function exitMindProjects() {
   if (mindTransitionMode !== 'inside') return;
   mindTransitionMode = 'exiting';
+  mindSpace.close();
   mindProjectsPage.classList.remove('open');
   mindProjectsPage.setAttribute('aria-hidden', 'true');
   mindFlash.classList.add('active');
@@ -480,6 +465,7 @@ function applyLoadedGLTF(gltf) {
   cameraState.targetLookAt.copy(ov.target);
 
   mindTransitionMode = 'idle';
+  mindSpace.close();
   mindProjectsPage.classList.remove('open');
   mindProjectsPage.setAttribute('aria-hidden', 'true');
   closeSectionDrawer(false);
@@ -758,6 +744,7 @@ function animate() {
       mindTransitionMode = 'inside';
       mindProjectsPage.classList.add('open');
       mindProjectsPage.setAttribute('aria-hidden', 'false');
+      mindSpace.open();
       setTimeout(() => mindFlash.classList.remove('active'), 280);
     }
   }
